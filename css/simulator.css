@@ -1,0 +1,123 @@
+/* ===== Simulator pages ===== */
+
+.simulator {
+  background: white;
+  padding: var(--spacing);
+  border-radius: var(--radius);
+}
+
+h1 {
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1.15;
+  margin: 8px 0;
+}
+
+/* ----- Main area: drawing + panel ----- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.chart {
+  margin: 0;
+  padding: 8px;
+  background: #f6f9fb;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  /* lets the SVG text adapt to the real width of the drawing */
+  container-type: inline-size;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 42vh;
+}
+
+/* Narrow drawing (phones): enlarge SVG text so it stays readable */
+@container (max-width: 520px) {
+  #drawing text { font-size: 26px; }
+}
+
+/* ----- Controls ----- */
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  height: 38px;
+  accent-color: var(--blue);
+}
+
+@media (pointer: coarse) {
+  input { height: 44px; }   /* easier to drag with a finger */
+}
+
+output {
+  font-weight: bold;
+}
+
+/* ----- Result and actions ----- */
+#result {
+  font-size: clamp(22px, 5.5vw, 28px);
+  font-weight: bold;
+  margin: 15px 0;
+  padding: 10px 14px;
+  background: var(--background);
+  border-left: 6px solid var(--blue);
+  border-radius: 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.actions button {
+  flex: 1 1 140px;
+}
+
+.note {
+  margin-top: 16px;
+  font-size: .85rem;
+}
+
+/* ----- Wide screens: drawing on the left, controls on the right ----- */
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    align-items: start;
+  }
+
+  .panel section { grid-template-columns: 1fr; gap: 14px; }
+  #result { margin-top: 18px; }
+  .actions button { flex: 0 1 auto; }
+  svg { max-height: none; }
+}
+
+/* ----- Landscape phones/tablets (low height) ----- */
+@media (orientation: landscape) and (max-height: 520px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(240px, 1fr);
+    align-items: start;
+  }
+
+  .panel section { grid-template-columns: 1fr; gap: 6px; }
+  .panel label { font-size: .9rem; }
+  input { height: 32px; }
+  #result { font-size: 20px; margin: 10px 0; padding: 8px 12px; }
+  svg { max-height: none; }
+  h1 { font-size: 22px; margin: 4px 0; }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17334b">
+  <title>ECC | Simulador de vigas</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/simulator.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="topbar">
+      <a class="brand" href="../../index.html">ECC</a>
+      <a class="back-link" href="../../index.html">← Todos os simuladores</a>
+    </nav>
+
+    <main class="simulator">
+      <small>ESTRUTURA NA CONSTRUÇÃO CIVIL · SIMULADOR 01</small>
+      <h1>Influência do vão e da carga</h1>
+
+      <div class="layout">
+        <figure class="chart">
+          <svg viewBox="70 0 660 300" role="img" aria-label="Viga biapoiada com carga central">
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8Z" fill="#b62c35"/>
+              </marker>
+            </defs>
+            <g id="drawing"></g>
+          </svg>
+        </figure>
+
+        <div class="panel">
+          <section>
+            <label>Vão: <output id="lo"></output>
+              <input id="l" type="range" min="1" max="6" step="0.5" value="3">
+            </label>
+            <label>Carga central: <output id="po"></output>
+              <input id="p" type="range" min="1" max="20" value="5">
+            </label>
+            <label>Altura da seção: <output id="ho"></output>
+              <input id="h" type="range" min="10" max="40" step="5" value="20">
+            </label>
+          </section>
+
+          <div id="result" aria-live="polite"></div>
+
+          <div class="actions">
+            <button id="reset">Reiniciar</button>
+            <button id="full">Tela cheia</button>
+          </div>
+        </div>
+      </div>
+
+      <small class="note">Modelo didático: viga homogênea biapoiada, seção retangular de largura 15 cm, E = 30 GPa, carga pontual central, sem peso próprio. Flecha elástica teórica: PL³/(48EI). Deformação visual exagerada e limitada; resultados para grandes deformações não são fisicamente confiáveis. Não utilizar para dimensionamento real.</small>
+    </main>
+  </div>
+
+  <script src="../../js/utils.js"></script>
+  <script src="calc.js"></script>
+  <script src="draw.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
